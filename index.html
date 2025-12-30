@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zurik Caelum - Чистый звук с небесной ясностью</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #0a0e17;
+            color: #f0f0f0;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(10, 14, 23, 0.95);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #5d8aff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: #f0f0f0;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 16px;
+        }
+
+        nav ul li a:hover {
+            color: #5d8aff;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #f0f0f0;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            background: linear-gradient(135deg, #0a0e17 0%, #1a2332 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Эффект звездного неба */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 50px 80px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 120px 20px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 160px 60px, #eee, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 200px 100px, #fff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 250px 250px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            background: linear-gradient(to right, #5d8aff, #8bb9fe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #b0b0b0;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .microphone-image {
+            max-width: 100%;
+            max-height: 600px;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4));
+            transition: transform 0.5s;
+        }
+
+        .microphone-image:hover {
+            transform: translateY(-10px) scale(1.03);
+        }
+
+        /* About Section */
+        .about-preview {
+            padding: 100px 0;
+            background-color: #111827;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .about-text {
+            flex: 1;
+            padding-right: 60px;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text h2 span {
+            color: #5d8aff;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #b0b0b0;
+        }
+
+        .about-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Features */
+        .features {
+            padding: 100px 0;
+            background-color: #0a0e17;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.5rem;
+        }
+
+        .section-title span {
+            color: #5d8aff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: #1a2332;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            color: #5d8aff;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #b0b0b0;
+        }
+
+        /* Specs */
+        .specs {
+            padding: 100px 0;
+            background-color: #111827;
+        }
+
+        .specs-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .specs-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .specs-image-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .specs-image-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(93, 138, 255, 0.1) 0%, rgba(93, 138, 255, 0) 70%);
+            border-radius: 50%;
+            filter: blur(20px);
+            z-index: 0;
+        }
+
+        .specs-image img {
+            max-width: 90%;
+            max-height: 400px;
+            filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.5));
+            transition: transform 0.5s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .specs-image img:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .specs-list {
+            flex: 1;
+            padding-left: 60px;
+        }
+
+        .spec-item {
+            margin-bottom: 30px;
+            padding-left: 20px;
+            border-left: 3px solid #5d8aff;
+        }
+
+        .spec-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .spec-item p {
+            color: #b0b0b0;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1a2332 0%, #0a0e17 100%);
+            text-align: center;
+            position: relative;
+        }
+
+        /* Эффект звезд для CTA секции */
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 80% 20%, #5d8aff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 20% 80%, #5d8aff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90% 90%, #8bb9fe, rgba(0,0,0,0));
+            background-repeat: no-repeat;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: #b0b0b0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .price {
+            font-size: 3rem;
+            color: #5d8aff;
+            font-weight: 700;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #5d8aff, #8bb9fe);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(93, 138, 255, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #5d8aff;
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(93, 138, 255, 0.1);
+        }
+
+        .btn-about {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid #5d8aff;
+            color: #5d8aff;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-about:hover {
+            background: rgba(93, 138, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0a0f;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 30px;
+        }
+
+        .footer-links {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 30px;
+        }
+
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #5d8aff;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: #5d8aff;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #1a2332;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+            }
+
+            .hero-text {
+                padding-right: 0;
+                text-align: center;
+                margin-bottom: 50px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-text {
+                padding-right: 0;
+                text-align: center;
+                margin-bottom: 50px;
+            }
+
+            .specs-container {
+                flex-direction: column;
+            }
+
+            .specs-list {
+                padding-left: 0;
+                margin-top: 50px;
+            }
+            
+            .specs-image-container {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: #0a0e17;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 40px;
+                transition: left 0.3s;
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            nav ul li {
+                margin: 0 0 30px 0;
+            }
+
+            .hero {
+                padding: 150px 0 80px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.3rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .microphone-image {
+                max-height: 400px;
+            }
+            
+            .specs-image-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">ZURIK<span>CAELUM</span></a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="mainMenu">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#features">Особенности</a></li>
+                    <li><a href="#specs">Характеристики</a></li>
+                    <li><a href="about.html">О компании</a></li>
+                    <li><a href="#order">Заказать</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Zurik Caelum</h1>
+                <p>Звук чище небес. Профессиональный конденсаторный микрофон с USB-подключением для стримеров, подкастеров и музыкантов. Идеальное качество записи в любых условиях.</p>
+                <a href="#order" class="btn">Купить сейчас</a>
+            </div>
+            <div class="hero-image">
+                <!-- Изображение из GitHub репозитория -->
+                <img src="https://github.com/Nashvaniekanala/zurikcaleum/blob/main/fifine_am8_white_1.png?raw=true" alt="Zurik Caelum Microphone" class="microphone-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Preview Section -->
+    <section class="about-preview">
+        <div class="container about-content">
+            <div class="about-text">
+                <h2>О компании <span>Zurik</span></h2>
+                <p>Zurik - ведущий производитель высококачественной игровой и профессиональной периферии с 2010 года. Наша миссия - создавать продукты, которые улучшают взаимодействие человека с технологиями.</p>
+                <p>Мы специализируемся на производстве микрофонов, клавиатур, мышек, наушников и других аксессуаров для геймеров, стримеров и профессионалов.</p>
+                <p>Каждый продукт Zurik - это результат тщательных исследований, инновационных технологий и внимания к деталям.</p>
+                <a href="about.html" class="btn-about">Узнать больше о Zurik →</a>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Производство Zurik">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Почему <span>Caelum</span>?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-volume-up"></i>
+                    </div>
+                    <h3>Студийное качество</h3>
+                    <p>Конденсаторный капсюль с частотной характеристикой 20Hz-20kHz обеспечивает чистый и детализированный звук.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <h3>Умное управление</h3>
+                    <p>Сенсорные регуляторы громкости, кнопка отключения звука и индикатор записи прямо на корпусе микрофона.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Универсальное крепление</h3>
+                    <p>Встроенная антивибрационная стойка и разъем для штатива обеспечивают надежное крепление в любой ситуации.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>Прямое USB-подключение</h3>
+                    <p>Подключайтесь напрямую к ПК, Mac или консоли без дополнительных аудиоинтерфейсов.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specs Section -->
+    <section class="specs" id="specs">
+        <div class="container">
+            <h2 class="section-title">Технические <span>характеристики</span></h2>
+            <div class="specs-container">
+                <div class="specs-image">
+                    <!-- Специальный контейнер для изображения с фоном -->
+                    <div class="specs-image-container">
+                        <div class="specs-image-bg"></div>
+                        <!-- То же изображение в другом ракурсе для раздела характеристик -->
+                        <img src="https://github.com/Nashvaniekanala/zurikcaleum/blob/main/fifine_am8_white_1.png?raw=true" alt="Zurik Caelum Microphone Side View">
+                    </div>
+                </div>
+                <div class="specs-list">
+                    <div class="spec-item">
+                        <h3>Тип микрофона</h3>
+                        <p>Конденсаторный, кардиоидная направленность</p>
+                    </div>
+                    <div class="spec-item">
+                        <h3>Частотный диапазон</h3>
+                        <p>20 Гц – 20 кГц</p>
+                    </div>
+                    <div class="spec-item">
+                        <h3>Чувствительность</h3>
+                        <p>-36 дБ (1 В/Па при 1 кГц)</p>
+                    </div>
+                    <div class="spec-item">
+                        <h3>Интерфейс подключения</h3>
+                        <p>USB 2.0 (USB-C to USB-A cable included)</p>
+                    </div>
+                    <div class="spec-item">
+                        <h3>Режимы записи</h3>
+                        <p>Стерео, кардиоидный, всенаправленный, двунаправленный</p>
+                    </div>
+                    <div class="spec-item">
+                        <h3>Оснащение</h3>
+                        <p>Встроенная антивибрационная подвеска, сенсорное управление, разъем для наушников 3,5 мм</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="order">
+        <div class="container">
+            <h2>Zurik Caelum</h2>
+            <p>Идеальное решение для профессиональной записи голоса. Подходит для стриминга, подкастинга, записи вокала и онлайн-конференций.</p>
+            <div class="price">$149.99</div>
+            <div>
+                <!-- Обновленная ссылка для кнопки "Купить сейчас" -->
+                <a href="card.html" class="btn">Купить сейчас</a>
+                <a href="#specs" class="btn btn-outline">Подробнее</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="index.html" class="logo">ZURIK<span>CAELUM</span></a>
+                    <p style="margin-top: 20px; color: #b0b0b0; max-width: 300px;">Zurik Caelum — микрофон нового поколения для тех, кто ценит чистейший звук.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Продукция</h4>
+                    <ul>
+                        <li><a href="#">Микрофоны</a></li>
+                        <li><a href="#">Наушники</a></li>
+                        <li><a href="#">Аксессуары</a></li>
+                        <li><a href="#">Новинки</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Поддержка</h4>
+                    <ul>
+                        <li><a href="#">Драйверы и ПО</a></li>
+                        <li><a href="#">Центр поддержки</a></li>
+                        <li><a href="#">Гарантия</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Компания</h4>
+                    <ul>
+                        <li><a href="about.html">О Zurik</a></li>
+                        <li><a href="#">Новости</a></li>
+                        <li><a href="#">Карьера</a></li>
+                        <li><a href="#">Где купить</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Zurik Audio Technologies. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainMenu = document.getElementById('mainMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        const menuLinks = document.querySelectorAll('#mainMenu a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mainMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add subtle animations to microphone images on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe microphone images
+        document.querySelectorAll('.microphone-image, .specs-image img').forEach(img => {
+            img.style.opacity = '0';
+            img.style.transform = 'translateY(20px)';
+            img.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(img);
+        });
+        
+        // Add floating animation to hero image
+        const heroImage = document.querySelector('.microphone-image');
+        if (heroImage) {
+            let floating = false;
+            
+            function floatImage() {
+                if (!floating) {
+                    floating = true;
+                    heroImage.style.transition = 'transform 3s ease-in-out';
+                    heroImage.style.transform = 'translateY(-15px)';
+                    
+                    setTimeout(() => {
+                        heroImage.style.transform = 'translateY(0)';
+                        
+                        setTimeout(() => {
+                            floating = false;
+                            setTimeout(floatImage, 2000);
+                        }, 3000);
+                    }, 3000);
+                }
+            }
+            
+            // Start floating animation after page load
+            setTimeout(floatImage, 1000);
+        }
+    </script>
+</body>
+</html>
